@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carte interactive</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f4f4f4;
+      color: #222;
+      font-family: system-ui, sans-serif;
+    }
+
+    #map-container {
+      position: relative;
+      container-type: inline-size;
+      line-height: 0;
+    }
+
+    #map {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    #map-toggle {
+      position: absolute;
+      z-index: 1;
+      top: 28%;
+      left: 27%;
+      box-sizing: border-box;
+      width: 11.4%;
+      min-height: 3.6%;
+      padding: 0.6cqw;
+      border: 0;
+      border-radius: 0.9cqw;
+      background: #b8202e;
+      color: #fff;
+      font: 600 1.2cqw/1.2 system-ui, sans-serif;
+      cursor: pointer;
+    }
+
+    #map-toggle.is-route {
+      position: fixed;
+      top: 0.6cqw;
+      left: 0.6cqw;
+      width: auto;
+      max-width: 90cqw;
+    }
+
+    #landscape-hint {
+      display: none;
+      position: fixed;
+      z-index: 2;
+      top: 0.6cqw;
+      left: 50%;
+      max-width: 90cqw;
+      margin: 0;
+      padding: 0.4cqw 0.6cqw;
+      transform: translateX(-50%);
+      border-radius: 0.6cqw;
+      background: #fff;
+      color: #222;
+      font: 600 2cqw/1.2 system-ui, sans-serif;
+      text-align: center;
+    }
+
+    @media (orientation: portrait) and (max-width: 700px) {
+      #landscape-hint {
+        display: block;
+      }
+    }
+
+    button:focus-visible {
+      outline: 3px solid #222;
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <main id="map-container">
+    <img id="map" src="./clean%20Map.gif" alt="Carte">
+    <button id="map-toggle" type="button" aria-pressed="false">
+      Musique - A207
+    </button>
+  </main>
+  <p id="landscape-hint" role="status">
+    Mettez votre téléphone en mode paysage pour mieux voir la carte.
+  </p>
+
+  <script>
+    const mapImage = document.getElementById("map");
+    const toggleButton = document.getElementById("map-toggle");
+    let showingRoute = false;
+
+    toggleButton.addEventListener("click", () => {
+      showingRoute = !showingRoute;
+      mapImage.src = showingRoute
+        ? "./Entr%C3%A9e%20(1).png"
+        : "./clean%20Map.gif";
+      mapImage.alt = showingRoute ? "Carte avec l’entrée indiquée" : "Carte";
+      toggleButton.textContent = showingRoute
+        ? "revenir à la carte principale"
+        : "Musique - A207";
+      toggleButton.className = showingRoute ? "is-route" : "";
+      toggleButton.setAttribute("aria-pressed", String(showingRoute));
+    });
+  </script>
+</body>
+</html>
